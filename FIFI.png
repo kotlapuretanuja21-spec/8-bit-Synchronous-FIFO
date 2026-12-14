@@ -1,0 +1,501 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!-- saved from url=(0038)https://edaplayground.com/launchEpwave -->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!-- Meta Tags -->
+    
+    <!-- Disable IE compatibility mode -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="index, follow" name="robots">
+    <meta content="index, follow" name="googlebot">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="https://edaplayground.com/img/favicon.ico">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./FIFI_files/jquery-ui-1.12.0.min.css">
+    <link rel="stylesheet" href="./FIFI_files/layout-default-1.3.0-rc-30.79.min.css">
+    <link rel="stylesheet" href="./FIFI_files/jquery.multiselect.css">
+    <link rel="stylesheet" href="./FIFI_files/codemirror-4.4.0.min.css">
+    <link rel="stylesheet" href="./FIFI_files/tlv-basic.css">
+    <link rel="stylesheet" href="./FIFI_files/abcdef.css">
+    <link rel="stylesheet" href="./FIFI_files/dialog-4.4.0.css">
+    <link rel="stylesheet" href="./FIFI_files/bootstrap-3.3.7.min.css">
+    <link rel="stylesheet" href="./FIFI_files/font-awesome.min.css">
+    <link rel="stylesheet" href="./FIFI_files/jquery.dockmodal.css">
+    <!-- Use this to override the library settings -->
+    <link rel="stylesheet" href="./FIFI_files/custom.css">
+<meta content="View, save, and share waves from your web browser." name="description">
+    <meta content="online wave viewer, verilog, systemverilog, vhdl, eda" name="keywords">
+    <meta property="og:image" content="https://www.edaplayground.com/img/EPWave-screenshot.png">
+    <meta property="og:title" content="EPWave (EDA Playground Wave)">
+    <meta property="og:description" content="View, save, and share waves from your web browser.">
+    <meta name="viewport" content="width=750, initial-scale=1.0">
+<link rel="stylesheet" href="./FIFI_files/epwaveCustom.css">
+<title>EPWave Waveform Viewer</title>
+  <style type="text/css">.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q{display:block!important;border:1px solid #cdcfd2!important;background-color:#fff!important;color:#373a3d!important;width:100vw!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-24GeGuJgk9LrMLp7qVvlyz{background:#6a7e89!important;color:#fff!important;padding:10px!important;font-size:18px!important;font-family:sans-serif!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-KVjdulkCFfUZps29EbgAC{background:#f3f6f8!important;border-bottom:1px solid #cdcfd2!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-KVjdulkCFfUZps29EbgAC>*{margin-right:10px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-1OeZ2PQ98oAp6Vc5mMc6V5{list-style:none!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-vCwYmWF_l83ScZBrGnRoi,.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-1OeZ2PQ98oAp6Vc5mMc6V5{margin:0!important;padding:0!important;width:100%!important;display:block!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-vCwYmWF_l83ScZBrGnRoi:not(:last-child){border-bottom:1px solid #cdcfd2!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-1XQZkb-FlHWABUp4_uShaZ{color:inherit!important;cursor:pointer!important;width:100%!important;display:inline-block!important;margin:10px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-1XTzMvb2XKitWz0mFLlyyp{margin:5px!important;display:block!important;width:auto!important;white-space:pre!important;overflow-x:scroll!important;background:inherit!important;color:inherit!important;font-family:monospace}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-1XTzMvb2XKitWz0mFLlyyp:not(.IN-e146f606-483d-4824-a598-79a778fddfb4-39QUvFFn5B7GMcqMQkOXZ3){display:none!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-295DY3nO0DbJWMsOqmjCli{background:#f5f5f5!important;color:#5a5a5a!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q.IN-e146f606-483d-4824-a598-79a778fddfb4-1aQZwu6CUzAf2zUcI7tg0Q .IN-e146f606-483d-4824-a598-79a778fddfb4-295DY3nO0DbJWMsOqmjCli{display:none!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-38EPFyKXMtoP12rPlmrHxs{background:#e6f7ff!important;color:#006097!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q.IN-e146f606-483d-4824-a598-79a778fddfb4-3W4ZnQjhoGfT1gTNcqRXdi .IN-e146f606-483d-4824-a598-79a778fddfb4-38EPFyKXMtoP12rPlmrHxs{display:none!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-HGYnfzlmgOZ-l7eANhQe_{background:#fff3ea!important;color:#993a00!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q.IN-e146f606-483d-4824-a598-79a778fddfb4-24e52A11B1UIErbKHtBmqc .IN-e146f606-483d-4824-a598-79a778fddfb4-HGYnfzlmgOZ-l7eANhQe_{display:none!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q .IN-e146f606-483d-4824-a598-79a778fddfb4-jji74ZzulHScD0OAD_G7h{background:#fef2f1!important;color:#b10823!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-3npS60y-EvfF7G_lioSx2Q.IN-e146f606-483d-4824-a598-79a778fddfb4-28jAOA7cDee-95LvwGsOP- .IN-e146f606-483d-4824-a598-79a778fddfb4-jji74ZzulHScD0OAD_G7h{display:none!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu{background-color:#0073b1!important;border:0!important;border-radius:2px!important;box-sizing:border-box!important;color:#fff!important;cursor:pointer!important;display:inline-block!important;font-family:-apple-system,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Fira Sans,Ubuntu,Oxygen,Oxygen Sans,Cantarell,Droid Sans,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Lucida Grande,Helvetica,Arial,sans-serif!important;font-weight:600!important;overflow:hidden!important;outline-width:2px!important;position:relative!important;text-align:center!important;text-decoration:none!important;vertical-align:middle!important;white-space:nowrap!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu:disabled{cursor:not-allowed!important;opacity:.7!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu:not(:disabled):not(.IN-e146f606-483d-4824-a598-79a778fddfb4-1zhzkayakwEXovVYUbq5Gy):hover{background-color:#006097!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu:not(:disabled):not(.IN-e146f606-483d-4824-a598-79a778fddfb4-1zhzkayakwEXovVYUbq5Gy):active{background-color:#004b7c!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-1zhzkayakwEXovVYUbq5Gy{background-color:#fff!important;color:#0073b1!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-1zhzkayakwEXovVYUbq5Gy:not(:disabled):hover{color:#006097!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-1zhzkayakwEXovVYUbq5Gy:not(:disabled):active{color:#004b7c!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu>xdoor-icon{display:inline-block!important;height:100%!important;vertical-align:top!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu>xdoor-icon>svg{pointer-events:none!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-7inSbaAsvG5bf7w6lJTEr{font-size:10px!important;height:16px!important;line-height:16px!important;padding:0 6px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-7inSbaAsvG5bf7w6lJTEr>xdoor-icon{margin-left:-6px!important;margin-right:3px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-7inSbaAsvG5bf7w6lJTEr>xdoor-icon>svg{height:16px!important;width:16px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-7inSbaAsvG5bf7w6lJTEr.IN-e146f606-483d-4824-a598-79a778fddfb4-2lrEjt4SOTxqrYsv1piG4c>xdoor-icon{margin-right:-6px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu,.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-3uCBSbQNVNf2QjqHe1rfb6{font-size:11px!important;height:20px!important;line-height:20px!important;padding:0 7px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-3uCBSbQNVNf2QjqHe1rfb6>xdoor-icon,.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu>xdoor-icon{margin-left:-7px!important;margin-right:3.5px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-3uCBSbQNVNf2QjqHe1rfb6>xdoor-icon>svg,.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu>xdoor-icon>svg{height:20px!important;width:20px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-3uCBSbQNVNf2QjqHe1rfb6.IN-e146f606-483d-4824-a598-79a778fddfb4-2lrEjt4SOTxqrYsv1piG4c>xdoor-icon,.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-2lrEjt4SOTxqrYsv1piG4c>xdoor-icon{margin-right:-7px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-21Smv9YG-5V6M6KP-5v2WG{font-size:14px!important;height:24px!important;line-height:24px!important;padding:0 12px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-21Smv9YG-5V6M6KP-5v2WG>xdoor-icon{margin-left:-12px!important;margin-right:6px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-21Smv9YG-5V6M6KP-5v2WG>xdoor-icon>svg{height:24px!important;width:24px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-21Smv9YG-5V6M6KP-5v2WG.IN-e146f606-483d-4824-a598-79a778fddfb4-2lrEjt4SOTxqrYsv1piG4c>xdoor-icon{margin-right:-12px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-1TGdQUTLZdNG4R87OfAB-q{font-size:16px!important;height:32px!important;line-height:32px!important;padding:0 16px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-1TGdQUTLZdNG4R87OfAB-q>xdoor-icon{margin-left:-16px!important;margin-right:8px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-1TGdQUTLZdNG4R87OfAB-q>xdoor-icon>svg{height:32px!important;width:32px!important}.IN-e146f606-483d-4824-a598-79a778fddfb4-1G9ISYhSF8XoOmdcl0yKDu.IN-e146f606-483d-4824-a598-79a778fddfb4-1TGdQUTLZdNG4R87OfAB-q.IN-e146f606-483d-4824-a598-79a778fddfb4-2lrEjt4SOTxqrYsv1piG4c>xdoor-icon{margin-right:-16px!important}</style></head>
+<body style="padding-top: 40px;" class="">
+    <div id="header">
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="navbar-header">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand pull-left" href="https://edaplayground.com/w/home">
+            &nbsp;&nbsp;EPWave&nbsp;<sub><small><i>beta</i></small></sub>
+        </a>
+        <a class="navbar-brand pull-left" href="javascript:void(0)" style="cursor:default">
+            &nbsp;&nbsp;&nbsp;&nbsp;
+        </a>
+        </div>
+        <div class="collapse navbar-collapse" id="navbar-collapse">
+        <ul class="nav navbar-nav pull-left">
+            <li class="loadButton"><a id="loadButton" class="btn btn-primary" href="javascript:void(0)"><i class="fa fa-refresh"></i> Load</a></li>
+            <li class="loadButton"><p>&nbsp;</p></li>
+            <li class="saveButton"><a id="saveButton" title="Save this wave" class="btn btn-primary" href="javascript:void(0)"><i class="fa fa-pencil"></i> Save</a></li>
+            <li class="saveButton"><p>&nbsp;</p></li>
+            <li class="copyButton" style="display: none;"><a id="copyButton" title="Make a copy of this wave" class="btn btn-primary" href="javascript:void(0)"><i class="fa fa-copy"></i> Copy</a></li>
+            <li class="copyButton" style="display: none;"><p>&nbsp;</p></li>
+            <li style="display:none" class="shareButton"><a id="shareButton" title="Share this wave with others" class="btn btn-primary" href="https://edaplayground.com/launchEpwave#" onclick="$('#shareModal').modal(); return false;"><i class="fa fa-share-square"></i> Share</a></li>
+            <li style="display:none" class="shareButton"><p>&nbsp;</p></li>
+            <li><a id="epwave-examples" class="btn btn-primary" title="EPWave Examples" href="https://edaplayground.com/launchEpwave#">Examples</a></li>
+            <li><p>&nbsp;</p></li>
+            <li><a id="epwave-read-the-docs" class="btn btn-primary" title="EPWave documentation" onclick="sendGA('epwave','epwave_read_the_docs');" href="http://epwave.readthedocs.org/" target="_blank"><i class="fa fa-question-circle"></i> About</a></li>
+        </ul>
+        <ul class="nav navbar-nav pull-right">
+            <li><a id="epwave-apps" class="btn btn-primary" title="Available Apps" href="https://edaplayground.com/launchEpwave#"><i class="fa fa-flask"></i> Apps</a></li>
+            <li><p>&nbsp;</p></li>
+            <li style="" title="Display user page" class="userButton">
+                        <a id="epwave-user-page-btn" class="btn btn-primary" href="https://edaplayground.com/playgrounds/user/1224906" onclick="sendGA('epwave','epwave_user');">
+                            kotlapuretm@jdcoem.ac.in&nbsp;<i class="fa fa-user"></i>
+                        </a>
+                    </li>
+                </ul>
+        </div>
+    </div>
+</div> <!-- end of #header -->
+<div id="loadingCover" style="display: none;">Loading...</div>
+
+    <!-- LinkedIn Plugin -->
+<script async="" src="./FIFI_files/analytics.js.download"></script><script src="./FIFI_files/in.js.download" type="text/javascript"> lang: en_US</script>
+<!-- Hidden fields -->
+    <form style="display:none;">
+        <input id="epwaveUserId" type="hidden" value="">
+        <input id="sessionUserId" type="hidden" value="1224906">
+    </form>
+    <form style="display:none;" id="epwaveForm" action="https://edaplayground.com/launchEpwave#" method="post">
+        <input id="epwaveId" name="id" type="hidden" value="0">
+        <input id="epwaveName" name="name" type="hidden">
+        <input id="epwaveDescription" name="description" type="hidden">
+        <input id="epwaveDump" name="dump" type="hidden">
+        <input id="epwaveVisible" name="visible" type="hidden">
+        <input id="_csrfToken" name="_csrf" value="1924af5d-5913-49df-9c7c-934d92bc6cd9" class="ignoreTogetherJS _csrfToken" type="hidden">
+    </form>
+
+  <div style="margin-left:10px">
+    <div id="topBreak">
+      <br>
+    </div>
+    <div class="row" style="margin:0px">
+    <form id="uploadForm" class="form-inline epwaveForm" action="https://edaplayground.com/w/loadWaveUpload" enctype="multipart/form-data" method="post">
+      <div style="display:none">
+        <input name="_csrf" value="1924af5d-5913-49df-9c7c-934d92bc6cd9" class="ignoreTogetherJS _csrfToken" type="hidden">
+      </div>
+      <div class="col-sm-12">
+      <div class="col-sm-6">
+      <div class="col-sm-1" style="width:3%">
+      <i id="expandOptions" class="fa fa-plus-square-o fa-lg" style="vertical-align:middle"></i>
+      <i id="collapseOptions" style="display:none;vertical-align:middle" class="fa fa-minus-square-o fa-lg"></i>
+      </div>
+      <div id="typeGroup" class="form-group col-sm-11 col-xs-12">
+      <div class="col-sm-3">
+      <select id="type" class="form-control">
+        <option value="url">Wavedump URL:</option>
+        <option value="upload">Upload</option>
+        <option value="playground" selected="">EDA Playground</option>
+        </select></div>
+      <div class="col-sm-9">
+      <input id="type_file" type="text" class="form-control" placeholder="/path/to/verilog.fsdb" maxlength="2000" value="" style="display: none;">
+      <input id="type_url" type="text" class="form-control" placeholder="http://www.dropbox.com/path/to/dump.vcd" maxlength="2000" value="" style="display: none;">
+      <span id="type_upload" class="btn btn-file" style="display: none;"><input id="fileToUpload" type="file" name="file"></span>
+      <a id="type_playground" class="well" style="padding:6px" href="https://edaplayground.com/">https://edaplayground.com/</a>
+      </div>
+      </div>
+      </div>
+      <div class="form-group col-sm-2">
+      <div class="col-sm-3">
+        <label>From:</label>
+      </div>
+      <div class="col-sm-9">
+        <input id="start" name="from" type="text" onclick="this.select();" class="form-control" placeholder="0ps" disabled="">
+      </div>
+      </div>
+      <div class="form-group col-sm-2">
+      <div class="col-sm-2">
+        <label>To:</label>
+      </div>
+      <div class="col-sm-10">
+        <input id="end" name="to" type="text" onclick="this.select();" class="form-control" placeholder="1000ps" disabled="">
+      </div>
+      </div>
+          <div id="instructionCard" class="instruction-card" style="display: none;">
+              <h6 class="instruction-heading"><strong>Instructions:</strong> <span onclick="instructionBox()">x</span></h6>
+              <p class="instruction-text" style="font-size: 10px">Click on an edge to display a cursor. <b>CTRL-click</b> on another edge to display a second cursor.</p>
+              <p class="instruction-text" style="font-size: 10px"><b>Note:</b> To revert to EPWave opening in a new browser window, set that option on your profile page.</p>
+              </div>
+      </div>
+      <input name="signalFilter" type="hidden">
+    </form>
+    </div>
+    <div id="expandedForm" class="row" style="display:none;margin:0px">
+      <form class="epwaveForm col-md-6">
+        <fieldset>
+          <div id="signalFilterField" style="display: none;">
+              <label>Signal Filter</label>
+              <textarea id="signalFilter" class="form-control" rows="2" placeholder="tb/dut/blockA, tb/dut/blockB/clk_valid" maxlength="65535"></textarea>
+          </div>
+          <label>Name</label>
+          <input id="name" type="text" class="form-control" placeholder="Name" value="" maxlength="50">
+          <label>Description</label>
+          <textarea id="description" class="form-control" rows="2" placeholder="Description" maxlength="2000"></textarea>
+        </fieldset>
+      </form>
+    </div>
+    <div class="row" style="margin:0px 0px 8px">
+    <div id="epwaveToolbar" class="btn-toolbar">
+      <div class="btn-group">
+        <button class="btn btn-default signalSelect" title="Get signals to display" href="javascript:void(0)">Get Signals</button>
+        <button id="radixDropdown" class="btn btn-default dropdown-toggle" data-toggle="dropdown" title="Select radix for bus display">
+          <span>Radix <i class="fa fa-caret-down"></i></span>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a id="radixHex" tabindex="-1" href="javascript:void(0)"><i class="fa fa-check" style="visibility: visible;"></i>&nbsp;Hex</a></li>
+          <li><a id="radixBinary" tabindex="-1" href="javascript:void(0)"><i class="fa fa-check" style="visibility: hidden;"></i>&nbsp;Binary</a></li>
+          <li><a id="radixDecimal" tabindex="-1" href="javascript:void(0)"><i class="fa fa-check" style="visibility: hidden;"></i>&nbsp;Decimal</a></li>
+          <li><a id="radixSigned" tabindex="-1" href="javascript:void(0)"><i class="fa fa-check" style="visibility: hidden;"></i>&nbsp;Signed Decimal</a></li>
+          <li><a id="radixAscii" tabindex="-1" href="javascript:void(0)"><i class="fa fa-check" style="visibility: hidden;"></i>ASCII</a></li>
+          <li><a id="radixAnalogue" tabindex="-1" href="javascript:void(0)"><i class="fa fa-check" style="visibility: hidden;"></i>&nbsp;Analogue</a></li>
+        </ul>
+      </div>
+
+      <div class="btn-group">
+        <a class="btn btn-default zoomIn" title="Zoom In" href="javascript:void(0)"><i class="fa fa-search-plus"></i></a>
+        <a class="btn btn-default zoomOut" title="Zoom Out" href="javascript:void(0)"><i class="fa fa-search-minus"></i></a>
+        <a class="btn btn-default zoomFull" title="Zoom 100%" href="javascript:void(0)">100%</a>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-default moveLeft" title="Scroll Left" href="javascript:void(0)"><i class="fa fa-backward"></i></a>
+        <a class="btn btn-default moveRight" title="Scroll Right" href="javascript:void(0)"><i class="fa fa-forward"></i></a>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-default disabled cursorTime" title="Go to marker time" href="javascript:void(0)"></a>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-default disabled upWave" title="Move selected signal up" href="javascript:void(0)"><i class="fa fa-chevron-up"></i></a>
+        <a class="btn btn-default disabled downWave" title="Move selected signal down" href="javascript:void(0)"><i class="fa fa-chevron-down"></i></a>
+        <a class="btn btn-default disabled removeWave" title="Remove selected signal" href="javascript:void(0)"><i class="fa fa-times"></i></a>
+      </div>
+      <div class="btn-group">
+        <div class="well well-small fullSignalWell" style="display:none"><label id="fullSignalName"></label></div>
+      </div>
+    </div>
+    </div>
+    <div id="waves"><svg id="main-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1900" height="220" style="height: 220px;"><defs><g id="b"><rect width="1" height="20" style="fill:rgb(0,0,0);stroke-width:0"></rect></g><g id="gray"><rect width="1" height="20" style="fill:DimGray;stroke-width:0"></rect></g><g id="zero"><line x1="0" y1="18" x2="1" y2="18" style="stroke:aqua; stroke-width:1"></line></g><g id="one"><line x1="0" y1="2" x2="1" y2="2" style="stroke:limeGreen; stroke-width:1"></line></g><g id="z"><line x1="0" y1="10" x2="1" y2="10" style="stroke:Peru; stroke-width:1"></line></g><g id="x"><rect y="2" width="1" height="16" style="fill:#722232;stroke-width:0"></rect><line x1="0" y1="2" x2="1" y2="2" style="stroke:Crimson; stroke-width:1"></line><line x1="0" y1="18" x2="1" y2="18" style="stroke:Crimson; stroke-width:1"></line></g><g id="xEdge"><line x1="0" y1="18" x2="0" y2="2" style="stroke:Crimson; stroke-width:1"></line></g><g id="risingEdge"><line x1="0" y1="18" x2="0" y2="2" style="stroke:limeGreen; stroke-width:1"></line></g><g id="zeroToZ"><line x1="0" y1="18" x2="0" y2="10" style="stroke:limeGreen; stroke-width:1"></line></g><g id="ZToOne"><line x1="0" y1="10" x2="0" y2="2" style="stroke:limeGreen; stroke-width:1"></line></g><g id="fallingEdge"><line x1="0" y1="2" x2="0" y2="18" style="stroke:aqua; stroke-width:1"></line></g><g id="oneToZ"><line x1="0" y1="2" x2="0" y2="10" style="stroke:aqua; stroke-width:1"></line></g><g id="ZToZero"><line x1="0" y1="10" x2="0" y2="18" style="stroke:aqua; stroke-width:1"></line></g><g id="bus"><line x1="0" y1="18" x2="1" y2="18" style="stroke:bisque; stroke-width:1"></line><line x1="0" y1="2" x2="1" y2="2" style="stroke:bisque; stroke-width:1"></line></g><g id="busChange"><line x1="0" y1="18" x2="3" y2="2" style="stroke:bisque; stroke-width:1"></line><line x1="0" y1="2" x2="3" y2="18" style="stroke:bisque; stroke-width:1"></line></g><g id="majorMark"><line x1="0" y1="18" x2="0" y2="0" style="stroke:yellow; stroke-width:1"></line></g><g id="minorMark"><line x1="0" y1="18" x2="0" y2="12" style="stroke:yellow; stroke-width:1"></line></g><g id="yellowLine"><line x1="0" y1="18" x2="1" y2="18" style="stroke:yellow; stroke-width:1"></line></g><pattern id="oneZeroPattern" patternUnits="userSpaceOnUse" width="2" height="18"><line x1="1" y1="18" x2="1" y2="2" style="stroke:limeGreen; stroke-width:1"></line><line x1="2" y1="18" x2="2" y2="2" style="stroke:aqua; stroke-width:1"></line></pattern><pattern id="oneZeroPatternChrome" patternUnits="userSpaceOnUse" width="2" height="18"><line x1="0" y1="18" x2="0" y2="2" style="stroke:limeGreen; stroke-width:1"></line><line x1="1" y1="18" x2="1" y2="2" style="stroke:aqua; stroke-width:1"></line></pattern></defs><g transform="translate(0,0)"><use xlink:href="#gray" transform="scale(1900,1)"></use><g transform="translate(171,0)"><use xlink:href="#yellowLine" transform="scale(1729,1)"></use><use xlink:href="#majorMark" transform="translate(0)"></use><text class="time" x="1" y="12">0</text><use xlink:href="#minorMark" transform="translate(13)"></use><use xlink:href="#minorMark" transform="translate(26)"></use><use xlink:href="#minorMark" transform="translate(38)"></use><use xlink:href="#minorMark" transform="translate(51)"></use><use xlink:href="#minorMark" transform="translate(64)"></use><use xlink:href="#minorMark" transform="translate(77)"></use><use xlink:href="#minorMark" transform="translate(90)"></use><use xlink:href="#minorMark" transform="translate(102)"></use><use xlink:href="#minorMark" transform="translate(115)"></use><use xlink:href="#majorMark" transform="translate(128)"></use><text class="time" x="1" y="12" transform="translate(128)">20,000</text><use xlink:href="#minorMark" transform="translate(141)"></use><use xlink:href="#minorMark" transform="translate(154)"></use><use xlink:href="#minorMark" transform="translate(167)"></use><use xlink:href="#minorMark" transform="translate(179)"></use><use xlink:href="#minorMark" transform="translate(192)"></use><use xlink:href="#minorMark" transform="translate(205)"></use><use xlink:href="#minorMark" transform="translate(218)"></use><use xlink:href="#minorMark" transform="translate(231)"></use><use xlink:href="#minorMark" transform="translate(243)"></use><use xlink:href="#majorMark" transform="translate(256)"></use><text class="time" x="1" y="12" transform="translate(256)">40,000</text><use xlink:href="#minorMark" transform="translate(269)"></use><use xlink:href="#minorMark" transform="translate(282)"></use><use xlink:href="#minorMark" transform="translate(295)"></use><use xlink:href="#minorMark" transform="translate(307)"></use><use xlink:href="#minorMark" transform="translate(320)"></use><use xlink:href="#minorMark" transform="translate(333)"></use><use xlink:href="#minorMark" transform="translate(346)"></use><use xlink:href="#minorMark" transform="translate(359)"></use><use xlink:href="#minorMark" transform="translate(371)"></use><use xlink:href="#majorMark" transform="translate(384)"></use><text class="time" x="1" y="12" transform="translate(384)">60,000</text><use xlink:href="#minorMark" transform="translate(397)"></use><use xlink:href="#minorMark" transform="translate(410)"></use><use xlink:href="#minorMark" transform="translate(423)"></use><use xlink:href="#minorMark" transform="translate(435)"></use><use xlink:href="#minorMark" transform="translate(448)"></use><use xlink:href="#minorMark" transform="translate(461)"></use><use xlink:href="#minorMark" transform="translate(474)"></use><use xlink:href="#minorMark" transform="translate(487)"></use><use xlink:href="#minorMark" transform="translate(499)"></use><use xlink:href="#majorMark" transform="translate(512)"></use><text class="time" x="1" y="12" transform="translate(512)">80,000</text><use xlink:href="#minorMark" transform="translate(525)"></use><use xlink:href="#minorMark" transform="translate(538)"></use><use xlink:href="#minorMark" transform="translate(551)"></use><use xlink:href="#minorMark" transform="translate(564)"></use><use xlink:href="#minorMark" transform="translate(576)"></use><use xlink:href="#minorMark" transform="translate(589)"></use><use xlink:href="#minorMark" transform="translate(602)"></use><use xlink:href="#minorMark" transform="translate(615)"></use><use xlink:href="#minorMark" transform="translate(628)"></use><use xlink:href="#majorMark" transform="translate(640)"></use><text class="time" x="1" y="12" transform="translate(640)">100,000</text><use xlink:href="#minorMark" transform="translate(653)"></use><use xlink:href="#minorMark" transform="translate(666)"></use><use xlink:href="#minorMark" transform="translate(679)"></use><use xlink:href="#minorMark" transform="translate(692)"></use><use xlink:href="#minorMark" transform="translate(704)"></use><use xlink:href="#minorMark" transform="translate(717)"></use><use xlink:href="#minorMark" transform="translate(730)"></use><use xlink:href="#minorMark" transform="translate(743)"></use><use xlink:href="#minorMark" transform="translate(756)"></use><use xlink:href="#majorMark" transform="translate(768)"></use><text class="time" x="1" y="12" transform="translate(768)">120,000</text><use xlink:href="#minorMark" transform="translate(781)"></use><use xlink:href="#minorMark" transform="translate(794)"></use><use xlink:href="#minorMark" transform="translate(807)"></use><use xlink:href="#minorMark" transform="translate(820)"></use><use xlink:href="#minorMark" transform="translate(832)"></use><use xlink:href="#minorMark" transform="translate(845)"></use><use xlink:href="#minorMark" transform="translate(858)"></use><use xlink:href="#minorMark" transform="translate(871)"></use><use xlink:href="#minorMark" transform="translate(884)"></use><use xlink:href="#majorMark" transform="translate(897)"></use><text class="time" x="1" y="12" transform="translate(897)">140,000</text><use xlink:href="#minorMark" transform="translate(909)"></use><use xlink:href="#minorMark" transform="translate(922)"></use><use xlink:href="#minorMark" transform="translate(935)"></use><use xlink:href="#minorMark" transform="translate(948)"></use><use xlink:href="#minorMark" transform="translate(961)"></use><use xlink:href="#minorMark" transform="translate(973)"></use><use xlink:href="#minorMark" transform="translate(986)"></use><use xlink:href="#minorMark" transform="translate(999)"></use><use xlink:href="#minorMark" transform="translate(1012)"></use><use xlink:href="#majorMark" transform="translate(1025)"></use><text class="time" x="1" y="12" transform="translate(1025)">160,000</text><use xlink:href="#minorMark" transform="translate(1037)"></use><use xlink:href="#minorMark" transform="translate(1050)"></use><use xlink:href="#minorMark" transform="translate(1063)"></use><use xlink:href="#minorMark" transform="translate(1076)"></use><use xlink:href="#minorMark" transform="translate(1089)"></use><use xlink:href="#minorMark" transform="translate(1101)"></use><use xlink:href="#minorMark" transform="translate(1114)"></use><use xlink:href="#minorMark" transform="translate(1127)"></use><use xlink:href="#minorMark" transform="translate(1140)"></use><use xlink:href="#majorMark" transform="translate(1153)"></use><text class="time" x="1" y="12" transform="translate(1153)">180,000</text><use xlink:href="#minorMark" transform="translate(1165)"></use><use xlink:href="#minorMark" transform="translate(1178)"></use><use xlink:href="#minorMark" transform="translate(1191)"></use><use xlink:href="#minorMark" transform="translate(1204)"></use><use xlink:href="#minorMark" transform="translate(1217)"></use><use xlink:href="#minorMark" transform="translate(1230)"></use><use xlink:href="#minorMark" transform="translate(1242)"></use><use xlink:href="#minorMark" transform="translate(1255)"></use><use xlink:href="#minorMark" transform="translate(1268)"></use><use xlink:href="#majorMark" transform="translate(1281)"></use><text class="time" x="1" y="12" transform="translate(1281)">200,000</text><use xlink:href="#minorMark" transform="translate(1294)"></use><use xlink:href="#minorMark" transform="translate(1306)"></use><use xlink:href="#minorMark" transform="translate(1319)"></use><use xlink:href="#minorMark" transform="translate(1332)"></use><use xlink:href="#minorMark" transform="translate(1345)"></use><use xlink:href="#minorMark" transform="translate(1358)"></use><use xlink:href="#minorMark" transform="translate(1370)"></use><use xlink:href="#minorMark" transform="translate(1383)"></use><use xlink:href="#minorMark" transform="translate(1396)"></use><use xlink:href="#majorMark" transform="translate(1409)"></use><text class="time" x="1" y="12" transform="translate(1409)">220,000</text><use xlink:href="#minorMark" transform="translate(1422)"></use><use xlink:href="#minorMark" transform="translate(1434)"></use><use xlink:href="#minorMark" transform="translate(1447)"></use><use xlink:href="#minorMark" transform="translate(1460)"></use><use xlink:href="#minorMark" transform="translate(1473)"></use><use xlink:href="#minorMark" transform="translate(1486)"></use><use xlink:href="#minorMark" transform="translate(1498)"></use><use xlink:href="#minorMark" transform="translate(1511)"></use><use xlink:href="#minorMark" transform="translate(1524)"></use><use xlink:href="#majorMark" transform="translate(1537)"></use><text class="time" x="1" y="12" transform="translate(1537)">240,000</text><use xlink:href="#minorMark" transform="translate(1550)"></use><use xlink:href="#minorMark" transform="translate(1563)"></use><use xlink:href="#minorMark" transform="translate(1575)"></use><use xlink:href="#minorMark" transform="translate(1588)"></use><use xlink:href="#minorMark" transform="translate(1601)"></use><use xlink:href="#minorMark" transform="translate(1614)"></use><use xlink:href="#minorMark" transform="translate(1627)"></use><use xlink:href="#minorMark" transform="translate(1639)"></use><use xlink:href="#minorMark" transform="translate(1652)"></use><use xlink:href="#majorMark" transform="translate(1665)"></use><text class="time" x="1" y="12" transform="translate(1665)">260,000</text><use xlink:href="#minorMark" transform="translate(1678)"></use><use xlink:href="#minorMark" transform="translate(1691)"></use><use xlink:href="#minorMark" transform="translate(1703)"></use><use xlink:href="#minorMark" transform="translate(1716)"></use><use xlink:href="#minorMark" transform="translate(1729)"></use></g></g><g transform="translate(0,20)"><use xlink:href="#b" transform="scale(1900,1)"></use><rect class="waveName waveName0" width="1" height="20" style="fill:black;stroke-width:0" x="0.4" transform="scale(128,1)"></rect><text class="name" x="138" y="15" text-anchor="end"><title>fifo_tb/clk</title>clk</text><text id="value_0" class="value" x="29" y="15" transform="translate(133)" text-anchor="end"><title></title> </text><g transform="translate(171,0)"><use xlink:href="#zero" transform="translate(1) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(32)"></use><use xlink:href="#one" transform="translate(33) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(64)"></use><use xlink:href="#zero" transform="translate(65) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(96)"></use><use xlink:href="#one" transform="translate(97) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(128)"></use><use xlink:href="#zero" transform="translate(129) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(160)"></use><use xlink:href="#one" transform="translate(161) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(192)"></use><use xlink:href="#zero" transform="translate(193) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(224)"></use><use xlink:href="#one" transform="translate(225) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(256)"></use><use xlink:href="#zero" transform="translate(257) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(288)"></use><use xlink:href="#one" transform="translate(289) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(320)"></use><use xlink:href="#zero" transform="translate(321) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(352)"></use><use xlink:href="#one" transform="translate(353) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(384)"></use><use xlink:href="#zero" transform="translate(385) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(416)"></use><use xlink:href="#one" transform="translate(417) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(448)"></use><use xlink:href="#zero" transform="translate(449) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(480)"></use><use xlink:href="#one" transform="translate(481) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(512)"></use><use xlink:href="#zero" transform="translate(513) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(544)"></use><use xlink:href="#one" transform="translate(545) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(576)"></use><use xlink:href="#zero" transform="translate(577) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(608)"></use><use xlink:href="#one" transform="translate(609) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(640)"></use><use xlink:href="#zero" transform="translate(641) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(672)"></use><use xlink:href="#one" transform="translate(673) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(704)"></use><use xlink:href="#zero" transform="translate(705) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(736)"></use><use xlink:href="#one" transform="translate(737) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(768)"></use><use xlink:href="#zero" transform="translate(769) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(800)"></use><use xlink:href="#one" transform="translate(801) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(832)"></use><use xlink:href="#zero" transform="translate(833) scale(33,1)"></use><use xlink:href="#risingEdge" transform="translate(865)"></use><use xlink:href="#one" transform="translate(866) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(897)"></use><use xlink:href="#zero" transform="translate(898) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(929)"></use><use xlink:href="#one" transform="translate(930) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(961)"></use><use xlink:href="#zero" transform="translate(962) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(993)"></use><use xlink:href="#one" transform="translate(994) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1025)"></use><use xlink:href="#zero" transform="translate(1026) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1057)"></use><use xlink:href="#one" transform="translate(1058) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1089)"></use><use xlink:href="#zero" transform="translate(1090) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1121)"></use><use xlink:href="#one" transform="translate(1122) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1153)"></use><use xlink:href="#zero" transform="translate(1154) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1185)"></use><use xlink:href="#one" transform="translate(1186) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1217)"></use><use xlink:href="#zero" transform="translate(1218) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1249)"></use><use xlink:href="#one" transform="translate(1250) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1281)"></use><use xlink:href="#zero" transform="translate(1282) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1313)"></use><use xlink:href="#one" transform="translate(1314) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1345)"></use><use xlink:href="#zero" transform="translate(1346) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1377)"></use><use xlink:href="#one" transform="translate(1378) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1409)"></use><use xlink:href="#zero" transform="translate(1410) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1441)"></use><use xlink:href="#one" transform="translate(1442) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1473)"></use><use xlink:href="#zero" transform="translate(1474) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1505)"></use><use xlink:href="#one" transform="translate(1506) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1537)"></use><use xlink:href="#zero" transform="translate(1538) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1569)"></use><use xlink:href="#one" transform="translate(1570) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1601)"></use><use xlink:href="#zero" transform="translate(1602) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1633)"></use><use xlink:href="#one" transform="translate(1634) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1665)"></use><use xlink:href="#zero" transform="translate(1666) scale(32,1)"></use><use xlink:href="#risingEdge" transform="translate(1697)"></use><use xlink:href="#one" transform="translate(1698) scale(32,1)"></use><use xlink:href="#fallingEdge" transform="translate(1729)"></use></g></g><g transform="translate(0,40)"><use xlink:href="#b" transform="scale(1900,1)"></use><svg xmlns="http://www.w3.org/2000/svg" x="3" y="0" width="15" height="20" +="" viewBox="0 0 30 30"><path class="toggleWaveButton" d="M15,3C8.373,3,3,8.373,3,15c0,6.627,5.373,12,12,12s12-5.373,12-12C27,8.373,21.627,3,15,3z M21,16h-5v5 c0,0.553-0.448,1-1,1s-1-0.447-1-1v-5H9c-0.552,0-1-0.447-1-1s0.448-1,1-1h5V9c0-0.553,0.448-1,1-1s1,0.447,1,1v5h5 c0.552,0,1,0.447,1,1S21.552,16,21,16z" style="fill: lightgray; stroke: darkgray; stroke-width: 1; cursor: pointer;" onclick="toggleBusExpansion(1)"></path></svg><rect class="waveName waveName1" width="1" height="20" style="fill:black;stroke-width:0" x="0.4" transform="scale(128,1)"></rect><text class="name" x="138" y="15" text-anchor="end"><title>fifo_tb/data_in[7:0]</title>data_in[7:0]</text><text id="value_1" class="value" x="29" y="15" transform="translate(133)" text-anchor="end"><title></title> </text><g transform="translate(171,0)"><use xlink:href="#bus" transform="translate(1) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(0)">0</text><use xlink:href="#busChange" transform="translate(63)"></use><use xlink:href="#bus" transform="translate(66) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(65)">11</text><use xlink:href="#busChange" transform="translate(127)"></use><use xlink:href="#bus" transform="translate(130) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(129)">22</text><use xlink:href="#busChange" transform="translate(191)"></use><use xlink:href="#bus" transform="translate(194) scale(382,1)"></use><text class="busData" x="0" y="14" transform="translate(193)">33</text><use xlink:href="#busChange" transform="translate(575)"></use><use xlink:href="#bus" transform="translate(578) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(577)">a0</text><use xlink:href="#busChange" transform="translate(639)"></use><use xlink:href="#bus" transform="translate(642) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(641)">a1</text><use xlink:href="#busChange" transform="translate(703)"></use><use xlink:href="#bus" transform="translate(706) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(705)">a2</text><use xlink:href="#busChange" transform="translate(767)"></use><use xlink:href="#bus" transform="translate(770) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(769)">a3</text><use xlink:href="#busChange" transform="translate(831)"></use><use xlink:href="#bus" transform="translate(834) scale(63,1)"></use><text class="busData" x="0" y="14" transform="translate(833)">a4</text><use xlink:href="#busChange" transform="translate(896)"></use><use xlink:href="#bus" transform="translate(899) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(898)">a5</text><use xlink:href="#busChange" transform="translate(960)"></use><use xlink:href="#bus" transform="translate(963) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(962)">a6</text><use xlink:href="#busChange" transform="translate(1024)"></use><use xlink:href="#bus" transform="translate(1026) scale(703,1)"></use><text class="busData" x="0" y="14" transform="translate(1026)">a7</text></g></g><g transform="translate(0,60)"><use xlink:href="#b" transform="scale(1900,1)"></use><svg xmlns="http://www.w3.org/2000/svg" x="3" y="0" width="15" height="20" +="" viewBox="0 0 30 30"><path class="toggleWaveButton" d="M15,3C8.373,3,3,8.373,3,15c0,6.627,5.373,12,12,12s12-5.373,12-12C27,8.373,21.627,3,15,3z M21,16h-5v5 c0,0.553-0.448,1-1,1s-1-0.447-1-1v-5H9c-0.552,0-1-0.447-1-1s0.448-1,1-1h5V9c0-0.553,0.448-1,1-1s1,0.447,1,1v5h5 c0.552,0,1,0.447,1,1S21.552,16,21,16z" style="fill: lightgray; stroke: darkgray; stroke-width: 1; cursor: pointer;" onclick="toggleBusExpansion(2)"></path></svg><rect class="waveName waveName2" width="1" height="20" style="fill:black;stroke-width:0" x="0.4" transform="scale(128,1)"></rect><text class="name" x="138" y="15" text-anchor="end"><title>fifo_tb/data_out[7:0]</title>data_out[7:0]</text><text id="value_2" class="value" x="29" y="15" transform="translate(133)" text-anchor="end"><title></title> </text><g transform="translate(171,0)"><use xlink:href="#bus" transform="translate(1) scale(30,1)"></use><text class="busData" x="0" y="14" transform="translate(0)">XX</text><use xlink:href="#busChange" transform="translate(31)"></use><use xlink:href="#bus" transform="translate(34) scale(318,1)"></use><text class="busData" x="0" y="14" transform="translate(33)">0</text><use xlink:href="#busChange" transform="translate(351)"></use><use xlink:href="#bus" transform="translate(354) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(353)">11</text><use xlink:href="#busChange" transform="translate(415)"></use><use xlink:href="#bus" transform="translate(418) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(417)">22</text><use xlink:href="#busChange" transform="translate(479)"></use><use xlink:href="#bus" transform="translate(482) scale(703,1)"></use><text class="busData" x="0" y="14" transform="translate(481)">33</text><use xlink:href="#busChange" transform="translate(1184)"></use><use xlink:href="#bus" transform="translate(1187) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1186)">a0</text><use xlink:href="#busChange" transform="translate(1248)"></use><use xlink:href="#bus" transform="translate(1251) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1250)">a1</text><use xlink:href="#busChange" transform="translate(1312)"></use><use xlink:href="#bus" transform="translate(1315) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1314)">a2</text><use xlink:href="#busChange" transform="translate(1376)"></use><use xlink:href="#bus" transform="translate(1379) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1378)">a3</text><use xlink:href="#busChange" transform="translate(1440)"></use><use xlink:href="#bus" transform="translate(1443) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1442)">a4</text><use xlink:href="#busChange" transform="translate(1504)"></use><use xlink:href="#bus" transform="translate(1507) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1506)">a5</text><use xlink:href="#busChange" transform="translate(1568)"></use><use xlink:href="#bus" transform="translate(1571) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1570)">a6</text><use xlink:href="#busChange" transform="translate(1632)"></use><use xlink:href="#bus" transform="translate(1634) scale(95,1)"></use><text class="busData" x="0" y="14" transform="translate(1634)">a7</text></g></g><g transform="translate(0,80)"><use xlink:href="#b" transform="scale(1900,1)"></use><rect class="waveName waveName3" width="1" height="20" style="fill:black;stroke-width:0" x="0.4" transform="scale(128,1)"></rect><text class="name" x="138" y="15" text-anchor="end"><title>fifo_tb/empty</title>empty</text><text id="value_3" class="value" x="29" y="15" transform="translate(133)" text-anchor="end"><title></title> </text><g transform="translate(171,0)"><use xlink:href="#x" transform="translate(1) scale(32,1)"></use><use xlink:href="#xEdge" transform="translate(32)"></use><use xlink:href="#one" transform="translate(33) scale(64,1)"></use><use xlink:href="#fallingEdge" transform="translate(96)"></use><use xlink:href="#zero" transform="translate(97) scale(384,1)"></use><use xlink:href="#risingEdge" transform="translate(480)"></use><use xlink:href="#one" transform="translate(481) scale(128,1)"></use><use xlink:href="#fallingEdge" transform="translate(608)"></use><use xlink:href="#zero" transform="translate(609) scale(1025,1)"></use><use xlink:href="#risingEdge" transform="translate(1633)"></use><use xlink:href="#one" transform="translate(1633) scale(96,1)"></use></g></g><g transform="translate(0,100)"><use xlink:href="#b" transform="scale(1900,1)"></use><svg xmlns="http://www.w3.org/2000/svg" x="3" y="0" width="15" height="20" +="" viewBox="0 0 30 30"><path class="toggleWaveButton" d="M15,3C8.373,3,3,8.373,3,15c0,6.627,5.373,12,12,12s12-5.373,12-12C27,8.373,21.627,3,15,3z M21,16h-5v5 c0,0.553-0.448,1-1,1s-1-0.447-1-1v-5H9c-0.552,0-1-0.447-1-1s0.448-1,1-1h5V9c0-0.553,0.448-1,1-1s1,0.447,1,1v5h5 c0.552,0,1,0.447,1,1S21.552,16,21,16z" style="fill: lightgray; stroke: darkgray; stroke-width: 1; cursor: pointer;" onclick="toggleBusExpansion(4)"></path></svg><rect class="waveName waveName4" width="1" height="20" style="fill:black;stroke-width:0" x="0.4" transform="scale(128,1)"></rect><text class="name" x="138" y="15" text-anchor="end"><title>fifo_tb/fail_count[31:0]</title>fail_count[31:0]</text><text id="value_4" class="value" x="29" y="15" transform="translate(133)" text-anchor="end"><title></title> </text><g transform="translate(171,0)"><use xlink:href="#bus" transform="translate(0) scale(1729,1)"></use><text class="busData" x="0" y="14" transform="translate(0)">0</text></g></g><g transform="translate(0,120)"><use xlink:href="#b" transform="scale(1900,1)"></use><rect class="waveName waveName5" width="1" height="20" style="fill:black;stroke-width:0" x="0.4" transform="scale(128,1)"></rect><text class="name" x="138" y="15" text-anchor="end"><title>fifo_tb/full</title>full</text><text id="value_5" class="value" x="29" y="15" transform="translate(133)" text-anchor="end"><title></title> </text><g transform="translate(171,0)"><use xlink:href="#x" transform="translate(1) scale(32,1)"></use><use xlink:href="#xEdge" transform="translate(32)"></use><use xlink:href="#zero" transform="translate(33) scale(1025,1)"></use><use xlink:href="#risingEdge" transform="translate(1057)"></use><use xlink:href="#one" transform="translate(1058) scale(128,1)"></use><use xlink:href="#fallingEdge" transform="translate(1185)"></use><use xlink:href="#zero" transform="translate(1185) scale(544,1)"></use></g></g><g transform="translate(0,140)"><use xlink:href="#b" transform="scale(1900,1)"></use><svg xmlns="http://www.w3.org/2000/svg" x="3" y="0" width="15" height="20" +="" viewBox="0 0 30 30"><path class="toggleWaveButton" d="M15,3C8.373,3,3,8.373,3,15c0,6.627,5.373,12,12,12s12-5.373,12-12C27,8.373,21.627,3,15,3z M21,16h-5v5 c0,0.553-0.448,1-1,1s-1-0.447-1-1v-5H9c-0.552,0-1-0.447-1-1s0.448-1,1-1h5V9c0-0.553,0.448-1,1-1s1,0.447,1,1v5h5 c0.552,0,1,0.447,1,1S21.552,16,21,16z" style="fill: lightgray; stroke: darkgray; stroke-width: 1; cursor: pointer;" onclick="toggleBusExpansion(6)"></path></svg><rect class="waveName waveName6" width="1" height="20" style="fill:black;stroke-width:0" x="0.4" transform="scale(128,1)"></rect><text class="name" x="138" y="15" text-anchor="end"><title>fifo_tb/pass_count[31:0]</title>pass_count[31:0]</text><text id="value_6" class="value" x="29" y="15" transform="translate(133)" text-anchor="end"><title></title> </text><g transform="translate(171,0)"><use xlink:href="#bus" transform="translate(1) scale(36,1)"></use><text class="busData" x="0" y="14" transform="translate(0)">0</text><use xlink:href="#busChange" transform="translate(37)"></use><use xlink:href="#bus" transform="translate(40) scale(319,1)"></use><text class="busData" x="0" y="14" transform="translate(39)">1</text><use xlink:href="#busChange" transform="translate(358)"></use><use xlink:href="#bus" transform="translate(361) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(360)">2</text><use xlink:href="#busChange" transform="translate(422)"></use><use xlink:href="#bus" transform="translate(425) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(424)">3</text><use xlink:href="#busChange" transform="translate(486)"></use><use xlink:href="#bus" transform="translate(489) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(488)">4</text><use xlink:href="#busChange" transform="translate(550)"></use><use xlink:href="#bus" transform="translate(553) scale(574,1)"></use><text class="busData" x="0" y="14" transform="translate(552)">5</text><use xlink:href="#busChange" transform="translate(1126)"></use><use xlink:href="#bus" transform="translate(1129) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1128)">6</text><use xlink:href="#busChange" transform="translate(1190)"></use><use xlink:href="#bus" transform="translate(1193) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1192)">7</text><use xlink:href="#busChange" transform="translate(1254)"></use><use xlink:href="#bus" transform="translate(1257) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1256)">8</text><use xlink:href="#busChange" transform="translate(1318)"></use><use xlink:href="#bus" transform="translate(1321) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1320)">9</text><use xlink:href="#busChange" transform="translate(1382)"></use><use xlink:href="#bus" transform="translate(1385) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1384)">a</text><use xlink:href="#busChange" transform="translate(1446)"></use><use xlink:href="#bus" transform="translate(1449) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1448)">b</text><use xlink:href="#busChange" transform="translate(1510)"></use><use xlink:href="#bus" transform="translate(1513) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1512)">c</text><use xlink:href="#busChange" transform="translate(1574)"></use><use xlink:href="#bus" transform="translate(1577) scale(62,1)"></use><text class="busData" x="0" y="14" transform="translate(1576)">d</text><use xlink:href="#busChange" transform="translate(1638)"></use><use xlink:href="#bus" transform="translate(1640) scale(89,1)"></use><text class="busData" x="0" y="14" transform="translate(1640)">e</text></g></g><g transform="translate(0,160)"><use xlink:href="#b" transform="scale(1900,1)"></use><rect class="waveName waveName7" width="1" height="20" style="fill:black;stroke-width:0" x="0.4" transform="scale(128,1)"></rect><text class="name" x="138" y="15" text-anchor="end"><title>fifo_tb/rd_en</title>rd_en</text><text id="value_7" class="value" x="29" y="15" transform="translate(133)" text-anchor="end"><title></title> </text><g transform="translate(171,0)"><use xlink:href="#zero" transform="translate(1) scale(320,1)"></use><use xlink:href="#risingEdge" transform="translate(320)"></use><use xlink:href="#one" transform="translate(321) scale(192,1)"></use><use xlink:href="#fallingEdge" transform="translate(512)"></use><use xlink:href="#zero" transform="translate(513) scale(641,1)"></use><use xlink:href="#risingEdge" transform="translate(1153)"></use><use xlink:href="#one" transform="translate(1154) scale(512,1)"></use><use xlink:href="#fallingEdge" transform="translate(1665)"></use><use xlink:href="#zero" transform="translate(1665) scale(64,1)"></use></g></g><g transform="translate(0,180)"><use xlink:href="#b" transform="scale(1900,1)"></use><rect class="waveName waveName8" width="1" height="20" style="fill:black;stroke-width:0" x="0.4" transform="scale(128,1)"></rect><text class="name" x="138" y="15" text-anchor="end"><title>fifo_tb/rst</title>rst</text><text id="value_8" class="value" x="29" y="15" transform="translate(133)" text-anchor="end"><title></title> </text><g transform="translate(171,0)"><use xlink:href="#one" transform="translate(1) scale(38,1)"></use><use xlink:href="#fallingEdge" transform="translate(38)"></use><use xlink:href="#zero" transform="translate(38) scale(1691,1)"></use></g></g><g transform="translate(0,200)"><use xlink:href="#b" transform="scale(1900,1)"></use><rect class="waveName waveName9" width="1" height="20" style="fill:black;stroke-width:0" x="0.4" transform="scale(128,1)"></rect><text class="name" x="138" y="15" text-anchor="end"><title>fifo_tb/wr_en</title>wr_en</text><text id="value_9" class="value" x="29" y="15" transform="translate(133)" text-anchor="end"><title></title> </text><g transform="translate(171,0)"><use xlink:href="#zero" transform="translate(1) scale(64,1)"></use><use xlink:href="#risingEdge" transform="translate(64)"></use><use xlink:href="#one" transform="translate(65) scale(192,1)"></use><use xlink:href="#fallingEdge" transform="translate(256)"></use><use xlink:href="#zero" transform="translate(257) scale(320,1)"></use><use xlink:href="#risingEdge" transform="translate(576)"></use><use xlink:href="#one" transform="translate(577) scale(513,1)"></use><use xlink:href="#fallingEdge" transform="translate(1089)"></use><use xlink:href="#zero" transform="translate(1089) scale(640,1)"></use></g></g><g class="verticalLine1" style="display:none;" transform="translate(0,0)"><line id="line-1" x1="100" y1="0" x2="100" y2="220"></line></g><g class="verticalLine2" style="display:none;" transform="translate(0,0)"><line id="line-2" x1="100" y1="0" x2="100" y2="220"></line></g></svg></div>
+    <div id="footer">
+    <div class="footerMask">
+        <small><font color="#143992">Brought to you by</font>
+            <a href="http://www.doulos.com/" target="_blank" onclick="trackEvent('epwave-footer','doulos-click')">
+                <img id="doulos-icon" src="./FIFI_files/DoulosLogoBanner_EDA_PG_40.jpg">
+            </a>
+        </small>
+    </div>
+</div>
+<!-- end of #footer --></div>
+
+    <!-- Modals -->
+    <div id="appsModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="appsModalLabel" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        <h3 id="appsModalLabel">Available Apps</h3>
+    </div>
+    <div class="modal-body">
+      <ul>
+        <li>
+          <a href="https://edaplayground.com/home">EDA Playground</a>
+        </li>
+        <li>
+          <a href="https://edaplayground.com/w/home">EPWave</a>
+        </li>
+      </ul>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+    </div>
+    </div></div>
+</div>
+
+<div id="alertModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="alertModalLabel" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        <h3 id="alertModalLabel">Error</h3>
+    </div>
+    <div class="modal-body">
+        <p id="alertModalText" class="text-error"></p>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+    </div>
+    </div></div>
+</div>
+
+
+<div id="infoModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        <h3 id="infoModalLabel">Info</h3>
+    </div>
+    <div class="modal-body" id="infoModalBody">
+    </div>
+    <div class="modal-footer">
+        <button id="modalCloseButton" class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+    </div>
+    </div></div>
+</div>
+
+<div id="exampleModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        <h3 id="exampleModalLabel">EPWave Examples</h3>
+    </div>
+    <div class="modal-body">
+      <ul>
+      <li>
+          <a href="https://edaplayground.com/w/s/example/2">Trivial Example</a>
+        </li>
+      <li>
+          <a href="https://edaplayground.com/w/s/example/4">RAM from EDA Playground</a>
+        </li>
+      <li>
+          <a href="https://edaplayground.com/w/s/example/1">OpenCores Example</a>
+        </li>
+      </ul>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+    </div>
+    </div></div>
+</div>
+<div id="signalSelectModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="signalSelectModalLabel" aria-hidden="true" data-backdrop="false" style="display: none;">
+        <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h3 id="deleteModalLabel">Get Signals to Display</h3>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+              <form class="col-md-6">
+                <fieldset>
+                  <label>Scope</label>
+                  <select id="scopeSelect" class="form-control" size="20"><option value="fifo_tb" title="fifo_tb">fifo_tb</option><option value="fifo_tb/read_data" title="fifo_tb/read_data">.read_data</option><option value="fifo_tb/uut" title="fifo_tb/uut">.uut</option><option value="fifo_tb/write_data" title="fifo_tb/write_data">.write_data</option></select>
+                </fieldset>
+              </form>
+              <form class="col-md-6">
+                <fieldset>
+                  <label>Signal Name</label>
+                  <select id="nameSelect" class="form-control" size="20" multiple="multiple"><option value="clk" title="clk">clk</option><option value="data_in[7:0]" title="data_in[7:0]">data_in[7:0]</option><option value="data_out[7:0]" title="data_out[7:0]">data_out[7:0]</option><option value="empty" title="empty">empty</option><option value="fail_count[31:0]" title="fail_count[31:0]">fail_count[31:0]</option><option value="full" title="full">full</option><option value="pass_count[31:0]" title="pass_count[31:0]">pass_count[31:0]</option><option value="rd_en" title="rd_en">rd_en</option><option value="rst" title="rst">rst</option><option value="wr_en" title="wr_en">wr_en</option></select>
+                </fieldset>
+              </form>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="appendSelected" class="btn btn-primary" type="button">Append Selected</button>
+            <button id="appendAll" class="btn btn-primary" type="button">Append All</button>
+            <button class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+        </div>
+        </div></div>
+    </div>
+
+    <div id="validationModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h3 id="myModalLabel">Validation Error</h3>
+        </div>
+        <div class="modal-body">
+            <p id="validationModalText" class="text-error"></p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+        </div>
+        </div></div>
+    </div>
+
+    <div id="loadModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="loadModalLabel" aria-hidden="true">
+        <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h3 id="loadModalLabel">Loading Error</h3>
+        </div>
+        <div class="modal-body">
+            <textarea rows="6" class="form-control col-md-12" id="loadModalText"></textarea>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+        </div>
+        </div></div>
+    </div>
+
+    <div id="loadDoneModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="loadDoneModalLabel" aria-hidden="true" style="display: none;">
+      <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        <h3 id="loadDoneModalLabel">Waves Loaded</h3>
+      </div>
+      <div class="modal-body">
+        <p id="validationModalText" class="text">Use <b>Get Signals</b> button to add more signals to the waveform view.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+      </div>
+      </div></div>
+    </div>
+
+    <div id="loadWarningModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="loadWarningModalLabel" aria-hidden="true">
+        <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h3 id="loadWarningModalLabel">Loading Warning</h3>
+        </div>
+        <div class="modal-body">
+            <textarea rows="6" class="form-control col-md-12" id="loadWarningModalText"></textarea>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+        </div>
+        </div></div>
+    </div>
+
+    <div id="logInModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="logInModalLabel" aria-hidden="true">
+        <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h3 id="logInModalLabel">Please Log In</h3>
+        </div>
+        <div class="modal-body">
+            <p id="logInModalText" class="text-error"></p>
+        </div>
+        <div class="modal-footer">
+            <a class="btn btn-primary" title="Log in and save your wave edits" href="javascript:epWave.forceSave();">Log In (save wave)&nbsp;<i class="fa fa-sign-in"></i></a>
+            <a class="btn btn-warning" title="Log in and discard any wave edits" href="https://edaplayground.com/loginpage">Log In (no save)&nbsp;<i class="fa fa-sign-in"></i></a>
+            <button class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+        </div>
+        </div></div>
+    </div>
+    <div id="shareModal" class="modal" tabindex="-1" role="dialog" aria-labelledby="shareModalLabel" aria-hidden="true">
+        <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            <h3 id="shareModalLabel">Share Your Waves</h3>
+        </div>
+        <div class="modal-body">
+            <form>
+                <label>Share Link</label>
+                <div class="col-md-12" style="padding: 0px 0px 15px">
+                  <input id="shareLink" class="form-control" type="text" value="">
+                </div>
+            </form>
+            <a id="shareOnTwitter" target="_blank" title="Click to send this page to Twitter!" class="btn btn-sm btn-default" href="https://edaplayground.com/launchEpwave"><i class="fa fa-twitter"></i> Share on Twitter</a>
+                <br>
+                <br>
+<br>
+                <div id="linkedIn"></div>
+            </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" data-dismiss="modal" aria-hidden="true">Close</button>
+        </div>
+        </div></div>
+    </div>
+
+
+    <!-- External JS -->
+<!-- jQuery library -->
+<script src="./FIFI_files/jquery-2.0.3.min.js.download"></script>
+<script>window.jQuery || document.write('<script src="/js/lib/cdn/jquery-2.0.3.min.js"><\/script>');</script>
+
+<!-- Bootstrap -->
+<script src="./FIFI_files/bootstrap.min.js.download"></script>
+<script>window.$.fn.modal || document.write('<script src="/js/lib/cdn/bootstrap-3.3.7.min.js"><\/script>');</script>
+
+<!-- Underscore -->
+<script src="./FIFI_files/underscore-min.js.download"></script>
+<script>window._ || document.write('<script src="/js/lib/cdn/underscore-1.5.1.min.js"><\/script>');</script>
+
+<!-- Moment -->
+<script src="./FIFI_files/moment.min.js.download"></script>
+<script>window.moment || document.write('<script src="/js/lib/cdn/moment-2.2.1.min.js"><\/script>');</script>
+
+<!-- Main JS -->
+<script src="./FIFI_files/utils.js.download"></script>
+
+<!-- jQuery UI, needed for jQuery UI Layout and multiselect for EDA Playground, and File Upload for EPWave -->
+<script src="./FIFI_files/jquery-ui.min.js.download"></script>
+<script>window.$.widget || document.write('<script src="/js/lib/cdn/jquery-ui-1.12.0.min.js"><\/script>');</script>
+
+<!--  jQuery-File-Upload -->
+<script src="./FIFI_files/jquery.fileupload.js.download"></script>
+
+<!--  jQuery-Jqx-Tree -->
+<link rel="stylesheet" href="./FIFI_files/jqx.base.css" type="text/css">
+<script src="./FIFI_files/jqxcore.js.download"></script>
+<script src="./FIFI_files/jqx-all.js.download"></script>
+<script src="./FIFI_files/jqxbuttons.js.download"></script>
+<script src="./FIFI_files/jqxscrollbar.js.download"></script>
+<script src="./FIFI_files/jqxpanel.js.download"></script>
+<script src="./FIFI_files/jqxtree.js.download"></script>
+
+
+<!-- Google Analytics -->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-42610436-1', 'edaplayground.com');
+  ga('send', 'pageview');
+</script>
+<script>
+    checkBrowserSupport("");
+    var dump = {"timescale":{"number":1,"unit":"ps"},"start":0,"end":270000,"vars":{"!":{"signals":[{"name":"full","scope":"fifo_tb","type":"wire"},{"name":"full","scope":"fifo_tb/uut","type":"wire"}],"width":1,"data":{"0":"X","5000":0,"165000":1,"185000":0}},"\"":{"signals":[{"name":"empty","scope":"fifo_tb","type":"wire"},{"name":"empty","scope":"fifo_tb/uut","type":"wire"}],"width":1,"data":{"0":"X","5000":1,"15000":0,"75000":1,"95000":0,"255000":1}},"#":{"signals":[{"name":"data_out[7:0]","scope":"fifo_tb","type":"wire"}],"width":8,"data":{"0":"x","5000":"0","55000":"10001","65000":"100010","75000":"110011","185000":"10100000","195000":"10100001","205000":"10100010","215000":"10100011","225000":"10100100","235000":"10100101","245000":"10100110","255000":"10100111"}},"$":{"signals":[{"name":"clk","scope":"fifo_tb","type":"reg"},{"name":"clk","scope":"fifo_tb/uut","type":"wire"}],"width":1,"data":{"0":0,"5000":1,"10000":0,"15000":1,"20000":0,"25000":1,"30000":0,"35000":1,"40000":0,"45000":1,"50000":0,"55000":1,"60000":0,"65000":1,"70000":0,"75000":1,"80000":0,"85000":1,"90000":0,"95000":1,"100000":0,"105000":1,"110000":0,"115000":1,"120000":0,"125000":1,"130000":0,"135000":1,"140000":0,"145000":1,"150000":0,"155000":1,"160000":0,"165000":1,"170000":0,"175000":1,"180000":0,"185000":1,"190000":0,"195000":1,"200000":0,"205000":1,"210000":0,"215000":1,"220000":0,"225000":1,"230000":0,"235000":1,"240000":0,"245000":1,"250000":0,"255000":1,"260000":0,"265000":1,"270000":0}},"%":{"signals":[{"name":"data_in[7:0]","scope":"fifo_tb","type":"reg"}],"width":8,"data":{"0":"0","10000":"10001","20000":"100010","30000":"110011","90000":"10100000","100000":"10100001","110000":"10100010","120000":"10100011","130000":"10100100","140000":"10100101","150000":"10100110","160000":"10100111"}},"&":{"signals":[{"name":"rd_en","scope":"fifo_tb","type":"reg"},{"name":"rd_en","scope":"fifo_tb/uut","type":"wire"}],"width":1,"data":{"0":0,"50000":1,"80000":0,"180000":1,"260000":0}},"'":{"signals":[{"name":"rst","scope":"fifo_tb","type":"reg"},{"name":"rst","scope":"fifo_tb/uut","type":"wire"}],"width":1,"data":{"0":1,"6000":0}},"(":{"signals":[{"name":"wr_en","scope":"fifo_tb","type":"reg"},{"name":"wr_en","scope":"fifo_tb/uut","type":"wire"}],"width":1,"data":{"0":0,"10000":1,"40000":0,"90000":1,"170000":0}},")":{"signals":[{"name":"fail_count[31:0]","scope":"fifo_tb","type":"integer"}],"width":32,"data":{"0":"0"}},"*":{"signals":[{"name":"pass_count[31:0]","scope":"fifo_tb","type":"integer"}],"width":32,"data":{"0":"0","6000":"1","56000":"10","66000":"11","76000":"100","86000":"101","176000":"110","186000":"111","196000":"1000","206000":"1001","216000":"1010","226000":"1011","236000":"1100","246000":"1101","256000":"1110"}},"+":{"signals":[{"name":"data_in[7:0]","scope":"fifo_tb/uut","type":"wire"}],"width":8,"data":{"0":"0","10000":"10001","20000":"100010","30000":"110011","90000":"10100000","100000":"10100001","110000":"10100010","120000":"10100011","130000":"10100100","140000":"10100101","150000":"10100110","160000":"10100111"}},",":{"signals":[{"name":"count[3:0]","scope":"fifo_tb/uut","type":"reg"}],"width":4,"data":{"0":"x","5000":"0","15000":"1","25000":"10","35000":"11","55000":"10","65000":"1","75000":"0","95000":"1","105000":"10","115000":"11","125000":"100","135000":"101","145000":"110","155000":"111","165000":"1000","185000":"111","195000":"110","205000":"101","215000":"100","225000":"11","235000":"10","245000":"1","255000":"0"}},"-":{"signals":[{"name":"data_out[7:0]","scope":"fifo_tb/uut","type":"reg"}],"width":8,"data":{"0":"x","5000":"0","55000":"10001","65000":"100010","75000":"110011","185000":"10100000","195000":"10100001","205000":"10100010","215000":"10100011","225000":"10100100","235000":"10100101","245000":"10100110","255000":"10100111"}},".":{"signals":[{"name":"rd_ptr[2:0]","scope":"fifo_tb/uut","type":"reg"}],"width":3,"data":{"0":"x","5000":"0","55000":"1","65000":"10","75000":"11","185000":"100","195000":"101","205000":"110","215000":"111","225000":"0","235000":"1","245000":"10","255000":"11"}},"/":{"signals":[{"name":"wr_ptr[2:0]","scope":"fifo_tb/uut","type":"reg"}],"width":3,"data":{"0":"x","5000":"0","15000":"1","25000":"10","35000":"11","95000":"100","105000":"101","115000":"110","125000":"111","135000":"0","145000":"1","155000":"10","165000":"11"}},"0":{"signals":[{"name":"expected[7:0]","scope":"fifo_tb/read_data","type":"reg"}],"width":8,"data":{"0":"x","40000":"10001","56000":"100010","66000":"110011","176000":"10100000","186000":"10100001","196000":"10100010","206000":"10100011","216000":"10100100","226000":"10100101","236000":"10100110","246000":"10100111"}},"1":{"signals":[{"name":"value[7:0]","scope":"fifo_tb/write_data","type":"reg"}],"width":8,"data":{"0":"x","6000":"10001","16000":"100010","26000":"110011","86000":"10100000","96000":"10100001","106000":"10100010","116000":"10100011","126000":"10100100","136000":"10100101","146000":"10100110","156000":"10100111"}}},"version":"0.1","warning":""},
+      USE_GA = true,
+      SHARE_ON_SOCIAL =
+      true,
+      EPWAVE_DEFAULT =
+      false,
+      EPWAVE_WAVE_INDEX = [],
+      EPWAVE_RADIX = '',
+      EPWAVE_START = null,
+      EPWAVE_END = null,
+      EPWAVE_CURSOR_TIME = null,
+      contextPath = "",
+      remoteUser = "kotlapuretm@jdcoem.ac.in",
+      userId = "1224906",
+      USE_EMBED =
+        false;
+    </script>
+    <script src="./FIFI_files/epWave.js.download"></script>
+    <script>
+        // Create an instance of YourWaveformViewer
+        var yourWaveformViewer = new YourWaveformViewer();
+    </script>
+    <script src="./FIFI_files/epwaveHome.js.download"></script>
+
+
+
+
+</body></html>
