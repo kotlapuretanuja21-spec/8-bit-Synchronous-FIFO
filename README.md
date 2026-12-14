@@ -17,7 +17,7 @@ The FIFO stores 8 data entries and follows the First In, First Out principle.
 
 ## FIFO Operations
 
-| Control | Function |
+| Signal | Function |
 |---|---|
 | wr_en | Write enable |
 | rd_en | Read enable |
@@ -33,28 +33,26 @@ The FIFO stores 8 data entries and follows the First In, First Out principle.
 │   └── fifo.v
 ├── testbench/
 │   └── fifo_tb.v
-├── waveform/
-│   └── fifo_waveform.png
+├── waveform.png
 └── README.md
 ```
 
 ## Verification Results
 
-The testbench checks:
+The testbench verifies:
 - Reset operation
-- FIFO read and write
+- FIFO read and write operations
 - Data ordering (FIFO behavior)
-- Empty flag
-- Full flag
+- Empty flag condition
+- Full flag condition
 
 ### Simulation Summary
-
 - Total PASS: 14
 - Total FAIL: 0
 
 ## Simulation Waveform
 
-![FIFO Simulation Waveform](waveform/fifo_waveform.png)
+![FIFO Simulation Waveform](waveform.png)
 
 ## Tools Used
 - Verilog HDL
